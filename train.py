@@ -2,14 +2,14 @@ import os
 os.environ["KMP_DUPLICATE_LIB_OK"] = "TRUE"
 import torch
 import torch.optim as optim
-from architecture import NanoTransformer  # Import from the clean architecture file
-from data_utils import get_dataloader      # Now the names match!
+from architecture import NanoTransformer  
+from data_utils import get_dataloader      
 
-# 1. Dataset (A little more cricket data for the model to learn)
+
 raw_text = "Virat Kohli plays for India. Cricket is a team sport. Batsman hits the ball." * 100
 dataloader, tokenizer = get_dataloader(raw_text, seq_length=4, batch_size=16)
 
-# 2. Model Wrapper
+
 class TrainableModel(torch.nn.Module):
     def __init__(self, vocab_size, d_model, n_layers, n_heads):
         super().__init__()
@@ -22,12 +22,11 @@ class TrainableModel(torch.nn.Module):
         x, _ = self.transformer(x)
         return self.fc(x)
 
-# 3. Initialization
+
 model = TrainableModel(tokenizer.vocab_size, d_model=128, n_layers=2, n_heads=4)
 optimizer = optim.Adam(model.parameters(), lr=0.001)
 criterion = torch.nn.CrossEntropyLoss()
 
-# 4. Training Loop
 print("Training is starting...")
 for epoch in range(10):
     total_loss = 0

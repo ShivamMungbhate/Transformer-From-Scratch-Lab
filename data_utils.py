@@ -3,7 +3,7 @@ from torch.utils.data import Dataset, DataLoader
 
 class CricketTokenizer:
     def __init__(self, text):
-        # Create a unique list of words from the training text
+        
         self.words = sorted(list(set(text.split())))
         self.vocab_size = len(self.words)
         self.word_to_id = {word: i for i, word in enumerate(self.words)}
@@ -21,16 +21,16 @@ class TextDataset(Dataset):
         self.seq_length = seq_length
 
     def __len__(self):
-        # Ensure we don't go out of bounds
+      
         return len(self.tokens) - self.seq_length
 
     def __getitem__(self, idx):
-        # x is the input sequence, y is the sequence shifted by one (target)
+    
         x = self.tokens[idx : idx + self.seq_length]
         y = self.tokens[idx + 1 : idx + self.seq_length + 1]
         return x, y
 
-# The function name train.py is looking for
+
 def get_dataloader(text, seq_length, batch_size):
     tokenizer = CricketTokenizer(text)
     tokens = tokenizer.encode(text)

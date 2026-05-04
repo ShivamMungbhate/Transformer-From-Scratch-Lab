@@ -7,11 +7,11 @@ import seaborn as sns
 from architecture import NanoTransformer
 from data_utils import get_dataloader
 
-# 1. Setup & Page Config
+
 st.set_page_config(page_title="Nano-GPT Lab", layout="wide")
 st.title("🧠 Nano-GPT: Trained Cricket Model")
 
-# Define the same wrapper used in train.py to ensure weights load correctly
+
 class TrainableModel(torch.nn.Module):
     def __init__(self, vocab_size, d_model, n_layers, n_heads):
         super().__init__()
@@ -24,11 +24,10 @@ class TrainableModel(torch.nn.Module):
         x, weights = self.transformer(x)
         return self.fc(x), weights
 
-# 2. Load Data and Model
+
 raw_text = "Virat Kohli plays for India. Cricket is a team sport. Batsman hits the ball." * 100
 _, tokenizer = get_dataloader(raw_text, seq_length=4, batch_size=16)
 
-# Initialize with same hyperparameters as train.py
 model = TrainableModel(tokenizer.vocab_size, d_model=128, n_layers=2, n_heads=4)
 
 if os.path.exists("cricket_gpt.pth"):
@@ -38,14 +37,13 @@ if os.path.exists("cricket_gpt.pth"):
 else:
     st.sidebar.warning("⚠️ No weights found. Run train.py first.")
 
-# 3. UI Modes
 mode = st.sidebar.radio("Choose Mode", ["Visualizer", "Cricket Prediction"])
 
 if mode == "Visualizer":
     text_in = st.text_input("Analyze attention:", "Virat Kohli hits ball")
     tokens = text_in.split()
     if len(tokens) > 1:
-        # Convert text to IDs
+        
         ids = torch.tensor([tokenizer.encode(text_in)]).long()
         try:
             _, weights = model(ids)
